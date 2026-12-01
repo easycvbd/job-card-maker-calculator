@@ -113,8 +113,8 @@ footer a{color:var(--blue);font-weight:700;text-decoration:none}
 </div>
 </div>
 
-<details class="card">
-<summary style="font-weight:800;color:#0b5ed7;cursor:pointer;font-size:17px">⚙️ প্রোফাইল / সেটআপ — Per Hour Rate ও Allowance (ট্যাপ করে খুলুন)</summary>
+<div class="card" id="profileCard">
+<h2>⚙️ প্রোফাইল / সেটআপ — Per Hour Rate ও Allowance</h2>
 <p style="font-size:14px;color:#555;margin-top:8px">আসল সাইটে এই সেটিংস প্রোফাইলে থাকে। এখানে বসিয়ে নিলে প্রতিদিনের হিসাব সেই রেটেই হবে। ডেমো হিসাবের OT Rate ৳67.50/ঘণ্টা।</p>
 <div class="grid">
 <div><label>নাম</label><input id="pName" value="Shahjahan"></div>
@@ -127,7 +127,7 @@ footer a{color:var(--blue);font-weight:700;text-decoration:none}
 <div><label>Holiday Allowance (৳)</label><input id="pHolAllow" type="number" value="100"></div>
 </div>
 <button class="btn-blue" style="margin-top:14px" onclick="saveProfile()">Save Profile</button>
-</details>
+</div>
 
 <div class="card faq">
 <h2>❓ সচরাচর জিজ্ঞাসিত প্রশ্নাবলী (FAQ) &amp; ইউজার গাইড</h2>
@@ -202,6 +202,10 @@ function downloadCSV(){
  const csv='Date,Shift,In/Out,Gen Hr,OT Hr,Allow,Pay\n'+entries.map(e=>[e.date,e.shift,e.inOut,fmtMin(e.gen),fmtMin(e.ot),e.allow,e.pay].join(',')).join('\n');
  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='job-card.csv'; a.click();
 }
+// Restore saved profile, so changes stay after reload
+try{ const sp=JSON.parse(localStorage.getItem('jobcard_profile')||'null');
+if(sp){ document.getElementById('pOtRate').value=sp.ot; document.getElementById('pDayGen').value=sp.dayGen/60; document.getElementById('pNightGen').value=sp.nightGen/60; document.getElementById('pLunch').value=sp.lunch; document.getElementById('pDayAllow').value=sp.dayAllow; document.getElementById('pNightAllow').value=sp.nightAllow; document.getElementById('pHolAllow').value=sp.holAllow; }
+}catch(e){}
 document.getElementById('fDate').value=new Date().toISOString().slice(0,10);
 render();
 </script>
