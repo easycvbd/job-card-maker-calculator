@@ -3,105 +3,168 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Job Card Maker & Calculator | Easy CV BD</title>
-<meta name="description" content="Make a professional job card and calculate daily, hourly, weekly and yearly salary in Taka. Free Job Card Maker & Calculator by Easy CV BD.">
+<title>অনলাইন জব কার্ড ক্যালকুলেটর | ডিউটি ও ওভারটাইম হিসাব করুন - EasyCVBD</title>
+<meta name="description" content="সহজে কোম্পানির চাকরির ডিউটি, জেনারেল বা নাইট শিফটের ওভারটাইম (OT) এর নিখুঁত হিসাব রাখুন। বাংলাদেশের ১ নম্বর ডিজিটাল জব কার্ড ক্যালকুলেটর প্ল্যাটফর্ম।">
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: system-ui, -apple-system, "Noto Sans Bengali", sans-serif; background: #f2f6fb; color: #1a2a3a; line-height: 1.6; padding: 20px; }
-.container { max-width: 900px; margin: 0 auto; }
-header { text-align: center; margin-bottom: 24px; }
-header h1 { color: #0b5ed7; font-size: 28px; }
-header p { color: #555; }
-.card { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,.08); margin-bottom: 20px; }
-h2 { font-size: 20px; margin-bottom: 16px; color: #0b5ed7; }
-label { display: block; font-weight: 600; margin: 12px 0 4px; }
-input { width: 100%; padding: 10px 12px; border: 1px solid #ccd6e0; border-radius: 8px; font-size: 16px; }
-.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
-@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
-button { background: #0b5ed7; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font-size: 16px; cursor: pointer; margin-top: 16px; margin-right: 8px; }
-button.secondary { background: #fff; color: #0b5ed7; border: 1px solid #0b5ed7; }
-.results { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 16px; }
-.result { background: #eef5ff; border-radius: 10px; padding: 14px; text-align: center; }
-.result b { display: block; font-size: 20px; color: #0b5ed7; }
-.jobcard { border: 2px solid #0b5ed7; border-radius: 12px; padding: 24px; text-align: center; background: linear-gradient(180deg, #fff, #eef5ff); }
-.jobcard h3 { font-size: 24px; color: #0b5ed7; }
-.jobcard .company { font-size: 18px; font-weight: 700; }
-.jobcard .meta { color: #555; margin: 8px 0; }
-footer { text-align: center; color: #777; font-size: 14px; margin-top: 10px; }
-footer a { color: #0b5ed7; }
-@media print { body { background: #fff; } .card.form, header p, footer, .no-print { display: none; } }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:#f2f6fb;color:#1a2a3a;line-height:1.6;padding:16px}
+.container{max-width:1000px;margin:0 auto}
+header{text-align:center;margin-bottom:20px}
+header h1{color:#0b5ed7;font-size:26px;line-height:1.3}
+header p{color:#555}
+.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.08);margin-bottom:18px}
+h2{font-size:19px;margin-bottom:12px;color:#0b5ed7}
+label{display:block;font-weight:600;margin:10px 0 4px;font-size:14px}
+input,select{width:100%;padding:10px 12px;border:1px solid #ccd6e0;border-radius:8px;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.check{display:flex;align-items:center;gap:8px;margin-top:12px}
+.check input{width:auto}
+button{background:#facc15;color:#1a2a3a;border:none;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px}
+button.blue{background:#0b5ed7;color:#fff}
+button.small{padding:8px 12px;font-size:14px;margin:4px 4px 0 0}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}
+.sum{background:#eef5ff;border-radius:10px;padding:12px;text-align:center}
+.sum b{display:block;font-size:18px;color:#0b5ed7}
+.sum span{font-size:12px;color:#555}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+th,td{border:1px solid #dde5ee;padding:8px;text-align:center}
+th{background:#eef5ff}
+.faq details{background:#f8fafc;border:1px solid #dde5ee;border-radius:8px;padding:12px;margin-bottom:8px}
+.faq summary{font-weight:700;cursor:pointer}
+footer{text-align:center;color:#777;font-size:14px}
+footer a{color:#0b5ed7}
+@media print{.no-print{display:none}body{background:#fff}}
 </style>
 </head>
 <body>
 <div class="container">
-  <header>
-    <h1>Job Card Maker &amp; Calculator</h1>
-    <p>জব কার্ড বানান আর বেতন হিসাব করুন — Easy CV BD</p>
-  </header>
+<header>
+<h1>অনলাইন ওভারটাইম এবং ডিউটি হিসাব খাতা (Job Card Calculator)</h1>
+<p>কোম্পানির চাকরি বা ওভারটাইমের নিখুঁত হিসাব রাখুন কোনো ঝামেলা ছাড়াই।</p>
+</header>
 
-  <div class="card form">
-    <h2>আপনার তথ্য দিন</h2>
-    <div class="grid">
-      <div><label>নাম / Name</label><input id="name" value="Shahjahan" placeholder="যেমন: Shahjahan"></div>
-      <div><label>পদবি / Job Title</label><input id="title" value="Marketing Officer" placeholder="যেমন: Marketing Officer"></div>
-      <div><label>কোম্পানি / Company</label><input id="company" value="SNA Technology" placeholder="যেমন: SNA Technology"></div>
-      <div><label>স্থান / Location</label><input id="location" value="Dhaka, Bangladesh" placeholder="যেমন: Dhaka"></div>
-      <div><label>মাসিক বেতন (৳) / Monthly Salary</label><input id="salary" type="number" value="30000" min="0"></div>
-      <div><label>মাসে কর্মদিবস / Working Days per Month</label><input id="days" type="number" value="26" min="1" max="31"></div>
-      <div><label>দিনে কর্মঘণ্টা / Hours per Day</label><input id="hours" type="number" value="8" min="1" max="24"></div>
-    </div>
-    <button onclick="calculate()">Calculate &amp; Make Job Card</button>
-    <button class="secondary no-print" onclick="window.print()">Print Job Card</button>
-  </div>
+<div class="card">
+<h2>⚙️ প্রোফাইল / সেটআপ — Per Hour Rate ও Allowance</h2>
+<p style="font-size:14px;color:#555">আসল সাইটে এই সেটিংস প্রোফাইলে থাকে। এখানে বসিয়ে নিলে প্রতিদিনের হিসাব সেই রেটেই হবে। ডেমো হিসাবের OT Rate ৳67.50/ঘণ্টা।</p>
+<div class="grid">
+<div><label>নাম</label><input id="pName" value="Shahjahan"></div>
+<div><label>OT Rate — প্রতি ঘণ্টা (৳)</label><input id="pOtRate" type="number" value="67.5" step="0.5"></div>
+<div><label>Day General Duty — ঘণ্টা</label><input id="pDayGen" type="number" value="8" step="0.5"></div>
+<div><label>Night General Duty — ঘণ্টা</label><input id="pNightGen" type="number" value="5" step="0.5"></div>
+<div><label>Lunch Minus (Day) — মিনিট (যেমন 80 = ১ ঘণ্টা ২০ মিনিট)</label><input id="pLunch" type="number" value="80"></div>
+<div><label>Day Allowance (৳)</label><input id="pDayAllow" type="number" value="20"></div>
+<div><label>Night Allowance (৳)</label><input id="pNightAllow" type="number" value="182"></div>
+<div><label>Holiday Allowance (৳)</label><input id="pHolAllow" type="number" value="100"></div>
+</div>
+<button class="blue" onclick="saveProfile()">Save Profile</button>
+</div>
 
-  <div class="card" id="output" style="display:none">
-    <h2>বেতন হিসাব / Salary Calculation</h2>
-    <div class="results">
-      <div class="result"><span>মাসিক / Monthly</span><b id="rMonthly">৳0</b></div>
-      <div class="result"><span>দৈনিক / Daily</span><b id="rDaily">৳0</b></div>
-      <div class="result"><span>ঘণ্টায় / Hourly</span><b id="rHourly">৳0</b></div>
-      <div class="result"><span>সাপ্তাহিক / Weekly</span><b id="rWeekly">৳0</b></div>
-      <div class="result"><span>বার্ষিক / Yearly</span><b id="rYearly">৳0</b></div>
-      <div class="result"><span>ওভারটাইম / ঘণ্টা (1.5x)</span><b id="rOt">৳0</b></div>
-    </div>
-  </div>
+<div class="card">
+<h2>আজকের ডিউটি এন্ট্রি ফর্ম (লাইভ ডেমো মোড)</h2>
+<div class="grid">
+<div><label>তারিখ (Date)</label><input id="fDate" type="date"></div>
+<div><label>শিফট ক্যাটাগরি</label><select id="fShift">
+<option>Day (দিন)</option><option>Night (রাত)</option><option>Offday (সাধারণ ছুটি)</option><option>Night Off (নাইট ছুটি)</option><option>CL (ক্যাজুয়াল লিভ)</option><option>PL (প্রিভিলেজ লিভ)</option><option>SL (সিক লিভ)</option>
+</select></div>
+<div><label>Time In (প্রবেশ)</label><input id="fIn" type="time" value="07:00"></div>
+<div><label>Time Out (বাহির)</label><input id="fOut" type="time" value="16:30"></div>
+</div>
+<label class="check"><input id="fHoliday" type="checkbox"> weekly/সাপ্তাহিক ছুটি? (Holiday)</label>
+<label class="check"><input id="fAdditional" type="checkbox"> অতিরিক্ত ডিউটি (Additional Duty - পুরোটা ওটি)</label>
+<button onclick="saveEntry()">Save Entry (লাইভ হিসাব করুন)</button>
+</div>
 
-  <div class="card" id="cardOutput" style="display:none">
-    <h2>আপনার জব কার্ড / Your Job Card</h2>
-    <div class="jobcard">
-      <h3 id="cName">-</h3>
-      <div class="company" id="cTitle">-</div>
-      <div class="meta" id="cCompany">-</div>
-      <div class="meta" id="cLocation">-</div>
-      <div class="meta">মাসিক বেতন: <b id="cSalary">-</b></div>
-    </div>
-  </div>
+<div class="card">
+<h2>মাসের হিসাব — <span id="monthLabel">December 2026</span></h2>
+<div><label>মাস</label><input id="fMonth" type="month" value="2026-12" onchange="render()"></div>
+<button class="small" onclick="clearMonth()">Clear Month</button>
+<div class="summary" id="summary"></div>
+<table>
+<thead><tr><th>Date</th><th>Shift</th><th>In/Out</th><th>Gen Hr</th><th>OT Hr</th><th>Allow</th><th>Pay</th><th>Act.</th></tr></thead>
+<tbody id="tbody"></tbody>
+</table>
+<div class="no-print" style="margin-top:12px">
+<button class="small blue" onclick="downloadCSV()">📊 Excel ডাউনলোড</button>
+<button class="small blue" onclick="window.print()">📄 PDF / প্রিন্ট করুন</button>
+</div>
+</div>
 
-  <footer>Free tool by <a href="https://easycvbd.com/">Easy CV BD</a> — easycvbd.com</footer>
+<div class="card faq">
+<h2>❓ সচরাচর জিজ্ঞাসিত প্রশ্নাবলী (FAQ) &amp; ইউজার গাইড</h2>
+<details open><summary>💡 এই ডিজিটাল জব কার্ড ক্যালকুলেটরটি কেন ব্যবহার করবেন?</summary><p>সাধারণত ডায়েরি বা খাতায় ডিউটি ও ওভারটাইম লিখে রাখলে মাস শেষে হিসাব মেলাতে ভুল হয়। এই অনলাইন খাতা আপনার দেওয়া প্রতিদিনের টাইম-ইন এবং টাইম-আউটের ওপর ভিত্তি করে ১ সেকেন্ডে রেগুলার আওয়ার, ওটি আওয়ার, নাইট শিফট বোনাস এবং মোট কত টাকা পেমেন্ট আসবে তা লাইভ নির্ভুল হিসাব করে দেয়।</p></details>
+<details><summary>🛠️ এটি কাদের জন্য সবচেয়ে বেশি দরকারি?</summary><p>যাঁরা বিভিন্ন প্রাইভেট কোম্পানি, গার্মেন্টস, ফ্যাক্টরি, সিকিউরিটি সার্ভিস, ডকইয়ার্ড বা শিফটিং ডিউটিতে কর্মরত এবং যাঁদের দৈনিক বা মাসিক ভিত্তিতে নির্দিষ্ট হারে ওভারটাইম (OT Rate) হিসাব করতে হয়, তাঁদের জন্য এটি তৈরি করা হয়েছে।</p></details>
+<details><summary>⚙️ জেনারেল বা দিন শিফটে "লাঞ্চ মাইনাস" কিভাবে কাজ করে?</summary><p>কোম্পানির নিয়ম অনুযায়ী যদি কাজের মোট সময় থেকে দুপুরের লাঞ্চ বা বিশ্রামের ১ ঘণ্টা বা ১ ঘণ্টা ২০ মিনিট বাদ দিতে হয়, তবে এই অটো-মাইনাস ফিচারটি সেটি নিজে থেকেই কেটে নিয়ে সঠিক নেট ডিউটি আওয়ার বের করে।</p></details>
+<details><summary>🌙 নাইট শিফট (Night Shift) এর হিসাব কিভাবে হয়?</summary><p>নাইট শিফটের ক্ষেত্রে সাধারণত একটি নির্দিষ্ট সময় পর্যন্ত জেনারেল ডিউটি (যেমন: ৫ বা ৮ ঘণ্টা) ধরা হয় এবং এর পরের বাকি পুরো সময়টি ওভারটাইম (OT) হিসেবে গণ্য হয়। সাথে নাইট এলাউন্স বোনাসটি স্বয়ংক্রিয়ভাবে যোগ হয়ে যায়।</p></details>
+<details><summary>🏖️ ছুটির দিন বা হলিডে (Holiday) ডিউটি সিলেক্ট করলে কি সুবিধা?</summary><p>যদি আপনি শুক্রবার বা কোনো সরকারি ছুটির দিনে ডিউটি করেন, তবে ফরমে "Weekly/সাপ্তাহিক ছুটি" চেকবক্সটি টিক দিন। এতে করে ঐ দিনের পুরো কাজের সময়টিই সরাসরি ওভারটাইম (OT Hour) হিসেবে কাউন্ট হবে এবং আপনার প্রোফাইলে সেট করা স্পেশাল হলিডে এলাউন্স যোগ হবে।</p></details>
+<details><summary>➕ অতিরিক্ত বা ডাবল ডিউটি (Additional OT) অপশনটি কি?</summary><p>নরমাল ডিউটি শেষ করার পর যদি একই দিনে বা আলাদা করে কোনো অতিরিক্ত শিফটে ওটি করতে হয়, যেখানে কোনো বেসিক বা জেনারেল আওয়ার কাটার নিয়ম নেই (অর্থাৎ শুরু থেকেই ওটি কাউন্ট হবে), তখন এই অপশনটি চালু করে এন্ট্রি দিন।</p></details>
+<details><summary>💡 এই ডিজিটাল খাতার অ্যাডভান্সড কাস্টম মাইনাস আওয়ার সেটিংস কী?</summary><p>এখন আপনি সপ্তাহের ৭টি ভিন্ন ভিন্ন ছুটির দিনের জন্য সম্পূর্ণ আলাদা আলাদা বিরতি কাটতি (Holiday Minus Hour) সেট করতে পারবেন।</p></details>
+</div>
+
+<footer>Free tool by <a href="https://easycvbd.com/">Easy CV BD</a> — easycvbd.com | Job Card Calculator, same as https://easycvbd.com/tools/job_card.php</footer>
 </div>
 <script>
-function fmt(n){ return '৳' + Math.round(n).toLocaleString('en-IN'); }
-function calculate(){
-  const salary = parseFloat(document.getElementById('salary').value) || 0;
-  const days = parseFloat(document.getElementById('days').value) || 26;
-  const hours = parseFloat(document.getElementById('hours').value) || 8;
-  const daily = salary / days;
-  const hourly = daily / hours;
-  document.getElementById('rMonthly').textContent = fmt(salary);
-  document.getElementById('rDaily').textContent = fmt(daily);
-  document.getElementById('rHourly').textContent = fmt(hourly);
-  document.getElementById('rWeekly').textContent = fmt(daily * 6);
-  document.getElementById('rYearly').textContent = fmt(salary * 12);
-  document.getElementById('rOt').textContent = fmt(hourly * 1.5);
-  document.getElementById('cName').textContent = document.getElementById('name').value || '-';
-  document.getElementById('cTitle').textContent = document.getElementById('title').value || '-';
-  document.getElementById('cCompany').textContent = document.getElementById('company').value || '-';
-  document.getElementById('cLocation').textContent = document.getElementById('location').value || '-';
-  document.getElementById('cSalary').textContent = fmt(salary);
-  document.getElementById('output').style.display = 'block';
-  document.getElementById('cardOutput').style.display = 'block';
+// Demo rows from the original page, kept exactly as shown there
+let entries = JSON.parse(localStorage.getItem('jobcard_entries') || 'null') || [
+ {date:'2026-12-01', shift:'Gen', inOut:'07:00 18:30', gen:490, ot:120, allow:20, pay:155},
+ {date:'2026-12-02', shift:'Ngt', inOut:'19:45 07:15', gen:300, ot:390, allow:182, pay:621}
+];
+function fmtMin(m){ const h=Math.floor(m/60), mm=m%60; return mm? h+'h'+mm+'m' : h+'h'; }
+function toMin(t){ const [h,m]=t.split(':').map(Number); return h*60+m; }
+function profile(){ return {
+ ot: parseFloat(document.getElementById('pOtRate').value)||67.5,
+ dayGen: (parseFloat(document.getElementById('pDayGen').value)||8)*60,
+ nightGen: (parseFloat(document.getElementById('pNightGen').value)||5)*60,
+ lunch: parseFloat(document.getElementById('pLunch').value)||80,
+ dayAllow: parseFloat(document.getElementById('pDayAllow').value)||20,
+ nightAllow: parseFloat(document.getElementById('pNightAllow').value)||182,
+ holAllow: parseFloat(document.getElementById('pHolAllow').value)||100
+};}
+function saveProfile(){ localStorage.setItem('jobcard_profile', JSON.stringify(profile())); alert('Profile saved!'); }
+function saveEntry(){
+ const p=profile();
+ const date=document.getElementById('fDate').value || new Date().toISOString().slice(0,10);
+ const shift=document.getElementById('fShift').value;
+ const inn=document.getElementById('fIn').value, out=document.getElementById('fOut').value;
+ const holiday=document.getElementById('fHoliday').checked;
+ const additional=document.getElementById('fAdditional').checked;
+ let gross=toMin(out)-toMin(inn); if(gross<=0) gross+=1440;
+ let gen=0, ot=0, allow=0, short='Gen';
+ if(shift.startsWith('CL')||shift.startsWith('PL')||shift.startsWith('SL')||shift.startsWith('Offday')||shift.startsWith('Night Off')){
+   gen=0; ot=0; allow=0; short=shift.startsWith('Night')?'Night Off':shift.slice(0,2).toUpperCase();
+ } else if(shift.startsWith('Night')){
+   short='Ngt'; const net=gross;
+   if(holiday||additional){ gen=0; ot=net; allow=p.holAllow && holiday ? p.holAllow : p.nightAllow; }
+   else { gen=Math.min(net,p.nightGen); ot=net-gen; allow=p.nightAllow; }
+ } else {
+   short='Gen'; const net=Math.max(0,gross-p.lunch);
+   if(holiday||additional){ gen=0; ot=net; allow=holiday?p.holAllow:p.dayAllow; }
+   else { gen=Math.min(net,p.dayGen); ot=net-gen; allow=p.dayAllow; }
+ }
+ const pay=Math.round(ot/60*p.ot + allow);
+ entries.push({date, shift:short, inOut:inn+' '+out, gen, ot, allow, pay});
+ localStorage.setItem('jobcard_entries', JSON.stringify(entries));
+ render();
 }
-calculate();
+function delEntry(i){ entries.splice(i,1); localStorage.setItem('jobcard_entries', JSON.stringify(entries)); render(); }
+function clearMonth(){ if(confirm('Clear this month?')){ entries=[]; localStorage.setItem('jobcard_entries','[]'); render(); } }
+function render(){
+ const month=document.getElementById('fMonth').value||'2026-12';
+ document.getElementById('monthLabel').textContent=new Date(month+'-01').toLocaleString('en',{month:'long',year:'numeric'});
+ const rows=entries.filter(e=>e.date.startsWith(month));
+ let total=0, gen=0, ot=0, nights=0, holy=0, off=0, nightOff=0, cl=0, pl=0, sl=0, earn=0, otDays=0;
+ rows.forEach(e=>{ total+=e.gen+e.ot; gen+=e.gen; ot+=e.ot; earn+=e.pay; if(e.ot>0) otDays++; if(e.shift==='Ngt') nights++; });
+ document.getElementById('summary').innerHTML=[
+  ['Total Hr',fmtMin(total)],['Gen Duty',fmtMin(gen)],['Over Time',fmtMin(ot)],['OT Days',otDays+'d'],['Holy Days',holy+'d'],['Nights',nights],['Offday',off+'d'],['Night Off',nightOff+'d'],['CL (Month/Year)',cl+'m / 0y'],['PL (Month/Year)',pl+'m / 0y'],['SL (Month/Year)',sl+'m / 0y'],['Total Leave',(cl+pl+sl)+'m / 0y'],['Earn Total','৳'+earn]
+ ].map(x=>`<div class="sum"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+ document.getElementById('tbody').innerHTML=rows.map((e,i)=>`<tr><td>${e.date.slice(5).split('-').reverse().join('-')}</td><td>${e.shift}</td><td>${e.inOut}</td><td>${fmtMin(e.gen)}</td><td>${fmtMin(e.ot)}</td><td>${e.allow}</td><td>৳${e.pay}</td><td><button class="small" onclick="delEntry(${entries.indexOf(e)})">Del</button></td></tr>`).join('') || '<tr><td colspan="8">No entries yet</td></tr>';
+}
+function downloadCSV(){
+ const csv='Date,Shift,In/Out,Gen Hr,OT Hr,Allow,Pay\n'+entries.map(e=>[e.date,e.shift,e.inOut,fmtMin(e.gen),fmtMin(e.ot),e.allow,e.pay].join(',')).join('\n');
+ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='job-card.csv'; a.click();
+}
+document.getElementById('fDate').value=new Date().toISOString().slice(0,10);
+render();
 </script>
 </body>
 </html>
