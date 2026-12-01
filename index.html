@@ -6,70 +6,82 @@
 <title>অনলাইন জব কার্ড ক্যালকুলেটর | ডিউটি ও ওভারটাইম হিসাব করুন - EasyCVBD</title>
 <meta name="description" content="সহজে কোম্পানির চাকরির ডিউটি, জেনারেল বা নাইট শিফটের ওভারটাইম (OT) এর নিখুঁত হিসাব রাখুন। বাংলাদেশের ১ নম্বর ডিজিটাল জব কার্ড ক্যালকুলেটর প্ল্যাটফর্ম।">
 <style>
+:root{--blue:#0b5ed7;--blue2:#2563eb;--green:#16a34a;--yellow:#facc15;--ink:#0f2540;--muted:#5b6b7f;--bg:#eef3f9;--card:#ffffff;--line:#e2e8f0}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:#f2f6fb;color:#1a2a3a;line-height:1.6;padding:16px}
-.container{max-width:1000px;margin:0 auto}
-header{text-align:center;margin-bottom:20px}
-header h1{color:#0b5ed7;font-size:26px;line-height:1.3}
-header p{color:#555}
-.card{background:#fff;border-radius:12px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.08);margin-bottom:18px}
-h2{font-size:19px;margin-bottom:12px;color:#0b5ed7}
-label{display:block;font-weight:600;margin:10px 0 4px;font-size:14px}
-input,select{width:100%;padding:10px 12px;border:1px solid #ccd6e0;border-radius:8px;font-size:15px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
-@media(max-width:600px){.grid{grid-template-columns:1fr}}
-.check{display:flex;align-items:center;gap:8px;margin-top:12px}
-.check input{width:auto}
-button{background:#facc15;color:#1a2a3a;border:none;padding:12px 20px;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;margin-top:14px}
-button.blue{background:#0b5ed7;color:#fff}
-button.small{padding:8px 12px;font-size:14px;margin:4px 4px 0 0}
-.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:12px}
-.sum{background:#eef5ff;border-radius:10px;padding:12px;text-align:center}
-.sum b{display:block;font-size:18px;color:#0b5ed7}
-.sum span{font-size:12px;color:#555}
-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
-th,td{border:1px solid #dde5ee;padding:8px;text-align:center}
-th{background:#eef5ff}
-.faq details{background:#f8fafc;border:1px solid #dde5ee;border-radius:8px;padding:12px;margin-bottom:8px}
-.faq summary{font-weight:700;cursor:pointer}
-footer{text-align:center;color:#777;font-size:14px}
-footer a{color:#0b5ed7}
-@media print{.no-print{display:none}body{background:#fff}}
+html{-webkit-text-size-adjust:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI","Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.container{max-width:1024px;margin:0 auto;padding:0 14px 32px}
+.hero{background:linear-gradient(135deg,#0b5ed7,#2563eb 55%,#0ea5e9);color:#fff;border-radius:0 0 24px 24px;padding:28px 20px 24px;text-align:center;margin:0 -14px 18px;box-shadow:0 8px 24px rgba(11,94,215,.25)}
+.hero h1{font-size:clamp(22px,5.5vw,34px);line-height:1.25;font-weight:800}
+.hero p{opacity:.92;margin-top:8px;font-size:clamp(14px,3.5vw,17px)}
+.hero .badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:6px 12px;border-radius:999px;font-size:13px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 4px 18px rgba(15,37,64,.06);margin-bottom:16px}
+h2{font-size:19px;margin-bottom:10px;color:var(--blue)}
+label{display:block;font-weight:700;margin:12px 0 5px;font-size:14px}
+input,select{width:100%;padding:13px 14px;border:1.5px solid #cbd5e1;border-radius:12px;font-size:16px;background:#f8fafc;color:var(--ink)}
+input:focus,select:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(11,94,215,.15)}
+.grid{display:grid;grid-template-columns:1fr;gap:0 14px}
+.check{display:flex;align-items:flex-start;gap:10px;margin-top:14px;font-weight:600;font-size:15px}
+.check input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--blue)}
+button{border:none;border-radius:14px;font-size:16px;font-weight:800;cursor:pointer;min-height:52px;padding:14px 20px}
+.btn-save{width:100%;background:var(--yellow);color:#111827;font-size:18px;margin-top:16px;box-shadow:0 4px 14px rgba(250,204,21,.45)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-small{padding:10px 14px;font-size:14px;min-height:44px;margin:6px 6px 0 0}
+.steps{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+.step{background:#eef5ff;border:1px solid #dbeafe;border-radius:14px;padding:12px 14px;font-size:15px}
+.step b{color:var(--blue)}
+.summary{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.sum{background:linear-gradient(180deg,#f0f7ff,#fff);border:1px solid #dbeafe;border-radius:16px;padding:14px 10px;text-align:center}
+.sum span{font-size:12px;color:var(--muted);font-weight:700;display:block}
+.sum b{display:block;font-size:19px;color:var(--blue);margin-top:4px}
+.sum.earn{background:linear-gradient(135deg,#0b5ed7,#0ea5e9);border:none}
+.sum.earn span,.sum.earn b{color:#fff}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px -18px 0;padding:0 18px}
+table{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:center;white-space:nowrap}
+th{background:#eef5ff;color:var(--blue);font-size:13px}
+td:first-child,th:first-child{text-align:left}
+.faq details{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.faq summary{font-weight:800;cursor:pointer;font-size:15px}
+.faq p{margin-top:8px;color:#334155;font-size:15px}
+footer{text-align:center;color:#64748b;font-size:14px;padding:8px}
+footer a{color:var(--blue);font-weight:700;text-decoration:none}
+@media(min-width:640px){
+  .container{padding:0 20px 40px}
+  .hero{margin:0 -20px 22px;padding:36px 24px 30px}
+  .card{padding:24px}
+  .grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .summary{grid-template-columns:repeat(3,1fr)}
+  .btn-save{width:auto;min-width:320px}
+}
+@media(min-width:900px){
+  .summary{grid-template-columns:repeat(4,1fr)}
+  .steps{grid-template-columns:repeat(4,1fr)}
+}
+@media print{.no-print,.hero{display:none}body{background:#fff}.card{box-shadow:none;border:1px solid #ccc}}
 </style>
 </head>
 <body>
 <div class="container">
-<header>
-<h1>অনলাইন ওভারটাইম এবং ডিউটি হিসাব খাতা (Job Card Calculator)</h1>
-<p>কোম্পানির চাকরি বা ওভারটাইমের নিখুঁত হিসাব রাখুন কোনো ঝামেলা ছাড়াই।</p>
-</header>
+<div class="hero">
+<div class="badge">✨ Easy CV BD • ফ্রি টুল</div>
+<h1>অনলাইন ওভারটাইম এবং ডিউটি হিসাব খাতা</h1>
+<p>Job Card Calculator — কোম্পানির চাকরি বা ওভারটাইমের নিখুঁত হিসাব রাখুন কোনো ঝামেলা ছাড়াই।</p>
+</div>
 
-<div class="card" style="border:2px solid #0b5ed7">
+<div class="card">
 <h2>👉 দিনে দিনে এন্ট্রি দিবেন যেভাবে</h2>
-<p><b>১.</b> নিচের <b>আজকের ডিউটি এন্ট্রি ফর্ম</b> এ তারিখ, শিফট, Time In আর Time Out দিন।<br>
-<b>২.</b> ছুটির দিন হলে <b>Holiday</b> টিক দিন।<br>
-<b>৩.</b> হলুদ বোতাম <b>Save Entry (লাইভ হিসাব করুন)</b> এ ট্যাপ করুন — এন্ট্রি নিচের টেবিলে যোগ হবে।<br>
-<b>৪.</b> পরের দিন আবার একইভাবে নতুন তারিখ দিয়ে এন্ট্রি দিন।</p>
+<div class="steps">
+<div class="step"><b>১. তারিখ</b><br>যে দিনের ডিউটি, সেই তারিখ দিন</div>
+<div class="step"><b>২. Time In / Out</b><br>কখন ঢুকলেন, কখন বের হলেন</div>
+<div class="step"><b>৩. Holiday?</b><br>ছুটির দিন হলে Holiday টিক দিন</div>
+<div class="step"><b>৪. Save Entry</b><br>হলুদ বোতামে ট্যাপ করুন — টেবিলে যোগ হবে</div>
+</div>
 </div>
 
 <div class="card">
-<h2>⚙️ প্রোফাইল / সেটআপ — Per Hour Rate ও Allowance</h2>
-<p style="font-size:14px;color:#555">আসল সাইটে এই সেটিংস প্রোফাইলে থাকে। এখানে বসিয়ে নিলে প্রতিদিনের হিসাব সেই রেটেই হবে। ডেমো হিসাবের OT Rate ৳67.50/ঘণ্টা।</p>
-<div class="grid">
-<div><label>নাম</label><input id="pName" value="Shahjahan"></div>
-<div><label>OT Rate — প্রতি ঘণ্টা (৳)</label><input id="pOtRate" type="number" value="67.5" step="0.5"></div>
-<div><label>Day General Duty — ঘণ্টা</label><input id="pDayGen" type="number" value="8" step="0.5"></div>
-<div><label>Night General Duty — ঘণ্টা</label><input id="pNightGen" type="number" value="5" step="0.5"></div>
-<div><label>Lunch Minus (Day) — মিনিট (যেমন 80 = ১ ঘণ্টা ২০ মিনিট)</label><input id="pLunch" type="number" value="80"></div>
-<div><label>Day Allowance (৳)</label><input id="pDayAllow" type="number" value="20"></div>
-<div><label>Night Allowance (৳)</label><input id="pNightAllow" type="number" value="182"></div>
-<div><label>Holiday Allowance (৳)</label><input id="pHolAllow" type="number" value="100"></div>
-</div>
-<button class="blue" onclick="saveProfile()">Save Profile</button>
-</div>
-
-<div class="card">
-<h2>আজকের ডিউটি এন্ট্রি ফর্ম (লাইভ ডেমো মোড)</h2>
+<h2>📝 আজকের ডিউটি এন্ট্রি ফর্ম</h2>
 <div class="grid">
 <div><label>তারিখ (Date)</label><input id="fDate" type="date"></div>
 <div><label>শিফট ক্যাটাগরি</label><select id="fShift">
@@ -80,23 +92,42 @@ footer a{color:#0b5ed7}
 </div>
 <label class="check"><input id="fHoliday" type="checkbox"> weekly/সাপ্তাহিক ছুটি? (Holiday)</label>
 <label class="check"><input id="fAdditional" type="checkbox"> অতিরিক্ত ডিউটি (Additional Duty - পুরোটা ওটি)</label>
-<button onclick="saveEntry()" style="background:#facc15;color:#000;font-size:19px;padding:16px 24px;width:100%">✅ Save Entry (লাইভ হিসাব করুন) — এন্ট্রি যোগ করুন</button>
+<button class="btn-save" onclick="saveEntry()">✅ Save Entry (লাইভ হিসাব করুন)</button>
 </div>
 
 <div class="card">
-<h2>মাসের হিসাব — <span id="monthLabel">December 2026</span></h2>
+<h2>📊 মাসের হিসাব — <span id="monthLabel">December 2026</span></h2>
 <div><label>মাস</label><input id="fMonth" type="month" value="2026-12" onchange="render()"></div>
-<button class="small" onclick="clearMonth()">Clear Month</button>
+<button class="btn-blue btn-small" onclick="clearMonth()">Clear Month</button>
 <div class="summary" id="summary"></div>
+<div class="table-wrap">
 <table>
 <thead><tr><th>Date</th><th>Shift</th><th>In/Out</th><th>Gen Hr</th><th>OT Hr</th><th>Allow</th><th>Pay</th><th>Act.</th></tr></thead>
 <tbody id="tbody"></tbody>
 </table>
+</div>
+<p style="font-size:13px;color:#64748b;margin-top:8px">📱 ফোনে টেবিলটি ডানে-বামে স্ক্রল করে পুরোটা দেখতে পারবেন।</p>
 <div class="no-print" style="margin-top:12px">
-<button class="small blue" onclick="downloadCSV()">📊 Excel ডাউনলোড</button>
-<button class="small blue" onclick="window.print()">📄 PDF / প্রিন্ট করুন</button>
+<button class="btn-blue btn-small" onclick="downloadCSV()">📊 Excel ডাউনলোড</button>
+<button class="btn-blue btn-small" onclick="window.print()">📄 PDF / প্রিন্ট করুন</button>
 </div>
 </div>
+
+<details class="card">
+<summary style="font-weight:800;color:#0b5ed7;cursor:pointer;font-size:17px">⚙️ প্রোফাইল / সেটআপ — Per Hour Rate ও Allowance (ট্যাপ করে খুলুন)</summary>
+<p style="font-size:14px;color:#555;margin-top:8px">আসল সাইটে এই সেটিংস প্রোফাইলে থাকে। এখানে বসিয়ে নিলে প্রতিদিনের হিসাব সেই রেটেই হবে। ডেমো হিসাবের OT Rate ৳67.50/ঘণ্টা।</p>
+<div class="grid">
+<div><label>নাম</label><input id="pName" value="Shahjahan"></div>
+<div><label>OT Rate — প্রতি ঘণ্টা (৳)</label><input id="pOtRate" type="number" value="67.5" step="0.5"></div>
+<div><label>Day General Duty — ঘণ্টা</label><input id="pDayGen" type="number" value="8" step="0.5"></div>
+<div><label>Night General Duty — ঘণ্টা</label><input id="pNightGen" type="number" value="5" step="0.5"></div>
+<div><label>Lunch Minus (Day) — মিনিট (80 = ১ ঘণ্টা ২০ মিনিট)</label><input id="pLunch" type="number" value="80"></div>
+<div><label>Day Allowance (৳)</label><input id="pDayAllow" type="number" value="20"></div>
+<div><label>Night Allowance (৳)</label><input id="pNightAllow" type="number" value="182"></div>
+<div><label>Holiday Allowance (৳)</label><input id="pHolAllow" type="number" value="100"></div>
+</div>
+<button class="btn-blue" style="margin-top:14px" onclick="saveProfile()">Save Profile</button>
+</details>
 
 <div class="card faq">
 <h2>❓ সচরাচর জিজ্ঞাসিত প্রশ্নাবলী (FAQ) &amp; ইউজার গাইড</h2>
@@ -109,10 +140,9 @@ footer a{color:#0b5ed7}
 <details><summary>💡 এই ডিজিটাল খাতার অ্যাডভান্সড কাস্টম মাইনাস আওয়ার সেটিংস কী?</summary><p>এখন আপনি সপ্তাহের ৭টি ভিন্ন ভিন্ন ছুটির দিনের জন্য সম্পূর্ণ আলাদা আলাদা বিরতি কাটতি (Holiday Minus Hour) সেট করতে পারবেন।</p></details>
 </div>
 
-<footer>Free tool by <a href="https://easycvbd.com/">Easy CV BD</a> — easycvbd.com | Job Card Calculator, same as https://easycvbd.com/tools/job_card.php</footer>
+<footer>Free tool by <a href="https://easycvbd.com/">Easy CV BD</a> — easycvbd.com</footer>
 </div>
 <script>
-// Demo rows from the original page, kept exactly as shown there
 let entries = JSON.parse(localStorage.getItem('jobcard_entries') || 'null') || [
  {date:'2026-12-01', shift:'Gen', inOut:'07:00 18:30', gen:490, ot:120, allow:20, pay:155},
  {date:'2026-12-02', shift:'Ngt', inOut:'19:45 07:15', gen:300, ot:390, allow:182, pay:621}
@@ -142,7 +172,7 @@ function saveEntry(){
    gen=0; ot=0; allow=0; short=shift.startsWith('Night')?'Night Off':shift.slice(0,2).toUpperCase();
  } else if(shift.startsWith('Night')){
    short='Ngt'; const net=gross;
-   if(holiday||additional){ gen=0; ot=net; allow=p.holAllow && holiday ? p.holAllow : p.nightAllow; }
+   if(holiday||additional){ gen=0; ot=net; allow=holiday ? p.holAllow : p.nightAllow; }
    else { gen=Math.min(net,p.nightGen); ot=net-gen; allow=p.nightAllow; }
  } else {
    short='Gen'; const net=Math.max(0,gross-p.lunch);
@@ -162,10 +192,11 @@ function render(){
  const rows=entries.filter(e=>e.date.startsWith(month));
  let total=0, gen=0, ot=0, nights=0, holy=0, off=0, nightOff=0, cl=0, pl=0, sl=0, earn=0, otDays=0;
  rows.forEach(e=>{ total+=e.gen+e.ot; gen+=e.gen; ot+=e.ot; earn+=e.pay; if(e.ot>0) otDays++; if(e.shift==='Ngt') nights++; });
- document.getElementById('summary').innerHTML=[
-  ['Total Hr',fmtMin(total)],['Gen Duty',fmtMin(gen)],['Over Time',fmtMin(ot)],['OT Days',otDays+'d'],['Holy Days',holy+'d'],['Nights',nights],['Offday',off+'d'],['Night Off',nightOff+'d'],['CL (Month/Year)',cl+'m / 0y'],['PL (Month/Year)',pl+'m / 0y'],['SL (Month/Year)',sl+'m / 0y'],['Total Leave',(cl+pl+sl)+'m / 0y'],['Earn Total','৳'+earn]
- ].map(x=>`<div class="sum"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
- document.getElementById('tbody').innerHTML=rows.map((e,i)=>`<tr><td>${e.date.slice(5).split('-').reverse().join('-')}</td><td>${e.shift}</td><td>${e.inOut}</td><td>${fmtMin(e.gen)}</td><td>${fmtMin(e.ot)}</td><td>${e.allow}</td><td>৳${e.pay}</td><td><button class="small" onclick="delEntry(${entries.indexOf(e)})">Del</button></td></tr>`).join('') || '<tr><td colspan="8">No entries yet</td></tr>';
+ const cards=[
+  ['Total Hr',fmtMin(total),0],['Gen Duty',fmtMin(gen),0],['Over Time',fmtMin(ot),0],['OT Days',otDays+'d',0],['Holy Days',holy+'d',0],['Nights',nights,0],['Offday',off+'d',0],['Night Off',nightOff+'d',0],['CL (Month/Year)',cl+'m / 0y',0],['PL (Month/Year)',pl+'m / 0y',0],['SL (Month/Year)',sl+'m / 0y',0],['Total Leave',(cl+pl+sl)+'m / 0y',0],['Earn Total','৳'+earn,1]
+ ];
+ document.getElementById('summary').innerHTML=cards.map(x=>`<div class="sum${x[2]?' earn':''}"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+ document.getElementById('tbody').innerHTML=rows.map((e,i)=>`<tr><td>${e.date.slice(5).split('-').reverse().join('-')}</td><td>${e.shift}</td><td>${e.inOut}</td><td>${fmtMin(e.gen)}</td><td>${fmtMin(e.ot)}</td><td>${e.allow}</td><td>৳${e.pay}</td><td><button class="btn-blue btn-small" onclick="delEntry(${entries.indexOf(e)})">Del</button></td></tr>`).join('') || '<tr><td colspan="8">No entries yet</td></tr>';
 }
 function downloadCSV(){
  const csv='Date,Shift,In/Out,Gen Hr,OT Hr,Allow,Pay\n'+entries.map(e=>[e.date,e.shift,e.inOut,fmtMin(e.gen),fmtMin(e.ot),e.allow,e.pay].join(',')).join('\n');
