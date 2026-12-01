@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Job Card Maker & Calculator | Easy CV BD</title>
+<meta name="description" content="Make a professional job card and calculate daily, hourly, weekly and yearly salary in Taka. Free Job Card Maker & Calculator by Easy CV BD.">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, "Noto Sans Bengali", sans-serif; background: #f2f6fb; color: #1a2a3a; line-height: 1.6; padding: 20px; }
+.container { max-width: 900px; margin: 0 auto; }
+header { text-align: center; margin-bottom: 24px; }
+header h1 { color: #0b5ed7; font-size: 28px; }
+header p { color: #555; }
+.card { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,.08); margin-bottom: 20px; }
+h2 { font-size: 20px; margin-bottom: 16px; color: #0b5ed7; }
+label { display: block; font-weight: 600; margin: 12px 0 4px; }
+input { width: 100%; padding: 10px 12px; border: 1px solid #ccd6e0; border-radius: 8px; font-size: 16px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+@media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+button { background: #0b5ed7; color: #fff; border: none; padding: 12px 20px; border-radius: 8px; font-size: 16px; cursor: pointer; margin-top: 16px; margin-right: 8px; }
+button.secondary { background: #fff; color: #0b5ed7; border: 1px solid #0b5ed7; }
+.results { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-top: 16px; }
+.result { background: #eef5ff; border-radius: 10px; padding: 14px; text-align: center; }
+.result b { display: block; font-size: 20px; color: #0b5ed7; }
+.jobcard { border: 2px solid #0b5ed7; border-radius: 12px; padding: 24px; text-align: center; background: linear-gradient(180deg, #fff, #eef5ff); }
+.jobcard h3 { font-size: 24px; color: #0b5ed7; }
+.jobcard .company { font-size: 18px; font-weight: 700; }
+.jobcard .meta { color: #555; margin: 8px 0; }
+footer { text-align: center; color: #777; font-size: 14px; margin-top: 10px; }
+footer a { color: #0b5ed7; }
+@media print { body { background: #fff; } .card.form, header p, footer, .no-print { display: none; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Job Card Maker &amp; Calculator</h1>
+    <p>জব কার্ড বানান আর বেতন হিসাব করুন — Easy CV BD</p>
+  </header>
+
+  <div class="card form">
+    <h2>আপনার তথ্য দিন</h2>
+    <div class="grid">
+      <div><label>নাম / Name</label><input id="name" value="Shahjahan" placeholder="যেমন: Shahjahan"></div>
+      <div><label>পদবি / Job Title</label><input id="title" value="Marketing Officer" placeholder="যেমন: Marketing Officer"></div>
+      <div><label>কোম্পানি / Company</label><input id="company" value="SNA Technology" placeholder="যেমন: SNA Technology"></div>
+      <div><label>স্থান / Location</label><input id="location" value="Dhaka, Bangladesh" placeholder="যেমন: Dhaka"></div>
+      <div><label>মাসিক বেতন (৳) / Monthly Salary</label><input id="salary" type="number" value="30000" min="0"></div>
+      <div><label>মাসে কর্মদিবস / Working Days per Month</label><input id="days" type="number" value="26" min="1" max="31"></div>
+      <div><label>দিনে কর্মঘণ্টা / Hours per Day</label><input id="hours" type="number" value="8" min="1" max="24"></div>
+    </div>
+    <button onclick="calculate()">Calculate &amp; Make Job Card</button>
+    <button class="secondary no-print" onclick="window.print()">Print Job Card</button>
+  </div>
+
+  <div class="card" id="output" style="display:none">
+    <h2>বেতন হিসাব / Salary Calculation</h2>
+    <div class="results">
+      <div class="result"><span>মাসিক / Monthly</span><b id="rMonthly">৳0</b></div>
+      <div class="result"><span>দৈনিক / Daily</span><b id="rDaily">৳0</b></div>
+      <div class="result"><span>ঘণ্টায় / Hourly</span><b id="rHourly">৳0</b></div>
+      <div class="result"><span>সাপ্তাহিক / Weekly</span><b id="rWeekly">৳0</b></div>
+      <div class="result"><span>বার্ষিক / Yearly</span><b id="rYearly">৳0</b></div>
+      <div class="result"><span>ওভারটাইম / ঘণ্টা (1.5x)</span><b id="rOt">৳0</b></div>
+    </div>
+  </div>
+
+  <div class="card" id="cardOutput" style="display:none">
+    <h2>আপনার জব কার্ড / Your Job Card</h2>
+    <div class="jobcard">
+      <h3 id="cName">-</h3>
+      <div class="company" id="cTitle">-</div>
+      <div class="meta" id="cCompany">-</div>
+      <div class="meta" id="cLocation">-</div>
+      <div class="meta">মাসিক বেতন: <b id="cSalary">-</b></div>
+    </div>
+  </div>
+
+  <footer>Free tool by <a href="https://easycvbd.com/">Easy CV BD</a> — easycvbd.com</footer>
+</div>
+<script>
+function fmt(n){ return '৳' + Math.round(n).toLocaleString('en-IN'); }
+function calculate(){
+  const salary = parseFloat(document.getElementById('salary').value) || 0;
+  const days = parseFloat(document.getElementById('days').value) || 26;
+  const hours = parseFloat(document.getElementById('hours').value) || 8;
+  const daily = salary / days;
+  const hourly = daily / hours;
+  document.getElementById('rMonthly').textContent = fmt(salary);
+  document.getElementById('rDaily').textContent = fmt(daily);
+  document.getElementById('rHourly').textContent = fmt(hourly);
+  document.getElementById('rWeekly').textContent = fmt(daily * 6);
+  document.getElementById('rYearly').textContent = fmt(salary * 12);
+  document.getElementById('rOt').textContent = fmt(hourly * 1.5);
+  document.getElementById('cName').textContent = document.getElementById('name').value || '-';
+  document.getElementById('cTitle').textContent = document.getElementById('title').value || '-';
+  document.getElementById('cCompany').textContent = document.getElementById('company').value || '-';
+  document.getElementById('cLocation').textContent = document.getElementById('location').value || '-';
+  document.getElementById('cSalary').textContent = fmt(salary);
+  document.getElementById('output').style.display = 'block';
+  document.getElementById('cardOutput').style.display = 'block';
+}
+calculate();
+</script>
+</body>
+</html>
